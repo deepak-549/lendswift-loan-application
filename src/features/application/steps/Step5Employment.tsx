@@ -27,7 +27,7 @@ export default function Step5Employment({
         <div className="form-grid">
           <Field label="Company name" required {...register('companyName')} error={errors.companyName?.message} />
           <Field label="Designation" required {...register('designation')} error={errors.designation?.message} />
-          <Field label="Monthly net salary" required type="password" inputMode="numeric" autoComplete="off" prefix="₹" {...register('monthlySalary', { valueAsNumber: true })} error={errors.monthlySalary?.message} />
+          <Field label="Monthly net salary" required type="number" min={0} inputMode="numeric" autoComplete="off" prefix="₹" {...register('monthlySalary', { valueAsNumber: true })} error={errors.monthlySalary?.message} />
           <Field label="Years of experience" required type="number" min={0} max={50} {...register('yearsExperience', { valueAsNumber: true })} error={errors.yearsExperience?.message} />
         </div>
       ) : (
